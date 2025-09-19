@@ -1,7 +1,7 @@
 
-# `cagent` with GitHub Models 
+# 🤖`cagent`🤖 with GitHub Models 
 
-This repository shows a minimal example of downloading and running the `cagent` AI agent runtime with GitHub Models as a LLM provider.
+Hola developer 👋🏻! This repository shows a minimal example of downloading and running the `cagent` AI agent runtime with GitHub Models as a LLM provider.
 
 ## 1. Download the latest `cagent` binary 💾
 
