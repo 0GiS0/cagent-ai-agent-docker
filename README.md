@@ -1,43 +1,60 @@
-# Probando Cagent
 
+# `cagent` with GitHub Models 
 
-Lo primero que hay que hacer es descargase cagent. Forma recomendada (usa jq para parsear JSON de la API de GitHub de forma segura):
+This repository shows a minimal example of downloading and running the `cagent` AI agent runtime with GitHub Models as a LLM provider.
+
+## 1. Download the latest `cagent` binary 💾
+
+Recommended (uses `jq` to safely parse GitHub's JSON API):
 
 ```bash
 URL_TO_DOWNLOAD=$(curl -fsSL https://api.github.com/repos/docker/cagent/releases/latest \
-	| jq -r '.assets[] | select(.name | test("cagent-darwin-amd64")) | .browser_download_url')
-echo "Descargando: $URL_TO_DOWNLOAD"
+  | jq -r '.assets[] | select(.name | test("cagent-darwin-amd64")) | .browser_download_url')
+echo "Downloading: $URL_TO_DOWNLOAD"  # Just for visibility
 curl -fL "$URL_TO_DOWNLOAD" -o cagent
 chmod +x cagent
-./cagent --version
+./cagent version
 ```
 
-Si no tienes jq instalado:
+If you don't have jq:
 
 ```bash
 brew install jq
 ```
 
-Fallback (menos robusto, evita si es posible):
+## 2. Environment variables (.env) ⚙️
+
+Copy the sample file and edit it:
 
 ```bash
-URL_TO_DOWNLOAD=$(curl -fsSL https://api.github.com/repos/docker/cagent/releases/latest \
-	| grep 'browser_download_url.*cagent-darwin-amd64' \
-	| cut -d '"' -f 4)
-curl -fL "$URL_TO_DOWNLOAD" -o cagent
-chmod +x cagent
+cp .env-sample .env
 ```
 
-Troubleshooting:
+The name of the variable MUST be exactly as shown below.
 
-1. Error curl: (3) URL rejected -> Asegúrate de que la variable tiene una URL limpia: `echo "$URL_TO_DOWNLOAD"`.
-2. Error curl: (22) The requested URL returned error: 404 -> La release puede haber cambiado el nombre del binario.
-3. Error permiso denegado al ejecutar -> `chmod +x cagent`.
-4. Verifica que el binario se bajó completo: `ls -lh cagent` (~ decenas de MB).
+```dotenv
+OPENAI_API_KEY=sk-...
+```
 
+### GitHub Personal Access Token (PAT) 🔐
 
-La forma de llamar a cagent con mi configuración de ejemplo es la siguiente:
+Create a PAT here: https://github.com/settings/tokens
+
+Required scopes (minimum):
+- `models:read` (sometimes surfaced under "Models" depending on UI version)
+
+Then in your `.env` add:
+
+```dotenv
+GITHUB_TOKEN=ghp_your_pat_here
+```
+
+## 3. Run the sample agent 🧪
+
+Assuming you have a config file like `github-models-demo.yml` (adjust the name if different):
 
 ```bash
 ./cagent run github-models-demo.yml --env-from-file .env
 ```
+
+¡Nos vemos 👋🏻!
