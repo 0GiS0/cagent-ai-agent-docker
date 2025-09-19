@@ -41,12 +41,12 @@ OPENAI_API_KEY=sk-...
 Create a PAT here: https://github.com/settings/tokens
 
 Required scopes (minimum):
-- `models:read` (sometimes surfaced under "Models" depending on UI version)
+- `models:read` or `Models` if you select Fine-grained token
 
 Then in your `.env` add:
 
 ```dotenv
-GITHUB_TOKEN=ghp_your_pat_here
+OPENAI_API_KEY=ghp_your_pat_here
 ```
 
 ## 3. Run the sample agent 🧪
